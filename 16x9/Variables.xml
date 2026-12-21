@@ -905,7 +905,10 @@
 		<value condition="[String.Contains(ListItem.Filename,hddvd) | String.Contains(ListItem.Filename,hd-dvd)]">HD DVD</value>
 		<value condition="String.Contains(ListItem.Filename,web-dl) | String.Contains(ListItem.Filename,webdl) | String.Contains(ListItem.Filename,webrip)">WEB-DL</value>
 		<value condition="String.Contains(ListItem.Filename,dvd) | String.IsEqual(ListItem.FileExtension,ifo)">DVD</value>
-		<value condition="[String.Contains(ListItem.Filename,bluray) | String.Contains(ListItem.Filename,blu-ray) | String.Contains(ListItem.Filename,bdrip) | String.Contains(ListItem.Filename,brrip) | String.IsEqual(ListItem.FileExtension,bdmv) | String.IsEqual(ListItem.FileExtension,iso) | String.Contains(ListItem.Filename,remux)]">BluRay</value>
+		<value condition="[String.Contains(ListItem.Filename,bluray) | String.Contains(ListItem.Filename,blu-ray) | String.Contains(ListItem.Filename,bdrip) | String.Contains(ListItem.Filename,brrip) | String.IsEqual(ListItem.FileExtension,bdmv) | String.Contains(ListItem.Filename,remux)]">BluRay</value>
+		<value condition="$EXP[Signde_ListISO] + [String.IsEqual(ListItem.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,2160)]">UHD Blu-ray</value>
+		<value condition="$EXP[Signde_ListISO] + String.IsEqual(ListItem.VideoResolution,1080)">BluRay</value>
+		<value condition="$EXP[Signde_ListISO] + [String.IsEqual(ListItem.VideoResolution,480) | String.IsEqual(ListItem.VideoResolution,576)]">DVD</value>
 		<value>$INFO[ListItem.VideoCodec]</value>
 	</variable>
 	<variable name="AudioCodecLabelVar">

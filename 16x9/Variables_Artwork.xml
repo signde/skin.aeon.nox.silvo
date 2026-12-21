@@ -291,6 +291,9 @@
 		<value>dialogs/tmdbh/tmdb.png</value>
 	</variable>
 	<!-- Mediaflags -->
+	<expression name="Signde_ListISO">String.IsEqual(ListItem.FileExtension,iso) | String.EndsWith(ListItem.FileNameAndPath,.iso) | String.Contains(ListItem.FileNameAndPath,.iso?)</expression>
+	<expression name="Signde_PlayerISO">String.EndsWith(Player.FileNameAndPath,.iso) | String.Contains(Player.FileNameAndPath,.iso?)</expression>
+	<expression name="Signde_CustomISO">String.IsEqual(Window(Home).Property(item_ext),iso) | String.EndsWith(Window(Home).Property(item_filename),.iso) | String.Contains(Window(Home).Property(item_filename),.iso?)</expression>
 	<variable name="SourceFlagVar">
 		<value condition="ListItem.IsStereoscopic">bluray3d.png</value>
 		<value condition="[String.Contains(ListItem.filename,pdtv) | String.Contains(ListItem.filename,sdtv) | String.Contains(ListItem.filename,sd tv)]">sdtv.png</value>
@@ -299,7 +302,9 @@
 		<value condition="String.Contains(ListItem.Filename,dvb)">dvb.png</value>
 		<value condition="String.Contains(ListItem.Filename,web-dl) | String.Contains(ListItem.Filename,webdl) | String.Contains(ListItem.Filename,webrip)">web-dl.png</value>
 		<value condition="String.Contains(ListItem.Filename,dvd) | String.IsEqual(ListItem.FileExtension,ifo)">dvd.png</value>
-		<value condition="[String.Contains(ListItem.Filename,bluray) | String.Contains(ListItem.Filename,blu-ray) | String.Contains(ListItem.Filename,bdrip) | String.Contains(ListItem.Filename,brrip) | String.IsEqual(ListItem.FileExtension,bdmv) | String.IsEqual(ListItem.FileExtension,iso) | String.Contains(ListItem.Filename,remux)]">bluray.png</value>
+		<value condition="[String.Contains(ListItem.Filename,bluray) | String.Contains(ListItem.Filename,blu-ray) | String.Contains(ListItem.Filename,bdrip) | String.Contains(ListItem.Filename,brrip) | String.IsEqual(ListItem.FileExtension,bdmv) | String.Contains(ListItem.Filename,remux)]">bluray.png</value>
+		<value condition="$EXP[Signde_ListISO] + [String.IsEqual(ListItem.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,2160) | String.IsEqual(ListItem.VideoResolution,1080)]">bluray.png</value>
+		<value condition="$EXP[Signde_ListISO] + [String.IsEqual(ListItem.VideoResolution,480) | String.IsEqual(ListItem.VideoResolution,576)]">dvd.png</value>
 		<value>$INFO[ListItem.VideoCodec,,.png]</value>
 	</variable>
 	<variable name="VideoSourceFlagVar">
@@ -310,7 +315,9 @@
 		<value condition="String.Contains(Player.Filenameandpath,dvb)">dvb.png</value>
 		<value condition="String.Contains(Player.Filenameandpath,web-dl) | String.Contains(Player.Filenameandpath,webdl) | String.Contains(Player.Filenameandpath,webrip)">web-dl.png</value>
 		<value condition="[String.Contains(Player.Filenameandpath,dvd) | String.Contains(Player.Filenameandpath,.ifo)]">dvd.png</value>
-		<value condition="[String.Contains(Player.Filenameandpath,bluray) | String.Contains(Player.Filenameandpath,blu-ray) | String.Contains(Player.Filenameandpath,bdrip) | String.Contains(Player.Filenameandpath,brrip) | String.Contains(Player.Filenameandpath,.bdmv) | String.Contains(Player.Filenameandpath,.iso) | String.Contains(Player.Filenameandpath,remux)]">bluray.png</value>
+		<value condition="[String.Contains(Player.Filenameandpath,bluray) | String.Contains(Player.Filenameandpath,blu-ray) | String.Contains(Player.Filenameandpath,bdrip) | String.Contains(Player.Filenameandpath,brrip) | String.Contains(Player.Filenameandpath,.bdmv) | String.Contains(Player.Filenameandpath,remux)]">bluray.png</value>
+		<value condition="$EXP[Signde_PlayerISO] + [String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,2160) | String.IsEqual(VideoPlayer.VideoResolution,1080)]">bluray.png</value>
+		<value condition="$EXP[Signde_PlayerISO] + [String.IsEqual(VideoPlayer.VideoResolution,480) | String.IsEqual(VideoPlayer.VideoResolution,576)]">dvd.png</value>
 		<value>$INFO[VideoPlayer.VideoCodec,,.png]</value>
 	</variable>
 	<variable name="CustomSourceFlagVar">
@@ -320,7 +327,9 @@
 		<value condition="String.Contains(Window(Home).Property(item_filename),dvb)">dvb.png</value>
 		<value condition="String.Contains(Window(Home).Property(item_filename),web-dl) | String.Contains(Window(Home).Property(item_filename),webdl) | String.Contains(Window(Home).Property(item_filename),webrip)">web-dl.png</value>
 		<value condition="String.Contains(Window(Home).Property(item_filename),dvd) | String.IsEqual(Window(Home).Property(item_ext),ifo)">dvd.png</value>
-		<value condition="[String.Contains(Window(Home).Property(item_filename),bluray) | String.Contains(Window(Home).Property(item_filename),blu-ray) | String.Contains(Window(Home).Property(item_filename),bdrip) | String.Contains(Window(Home).Property(item_filename),brrip) | String.IsEqual(Window(Home).Property(item_ext),bdmv) | String.IsEqual(Window(Home).Property(item_ext),iso) | String.Contains(Window(Home).Property(item_filename),remux)]">bluray.png</value>
+		<value condition="[String.Contains(Window(Home).Property(item_filename),bluray) | String.Contains(Window(Home).Property(item_filename),blu-ray) | String.Contains(Window(Home).Property(item_filename),bdrip) | String.Contains(Window(Home).Property(item_filename),brrip) | String.IsEqual(Window(Home).Property(item_ext),bdmv) | String.Contains(Window(Home).Property(item_filename),remux)]">bluray.png</value>
+		<value condition="$EXP[Signde_CustomISO] + [String.IsEqual(Container(4800).ListItem.VideoResolution,4K) | String.IsEqual(Container(4800).ListItem.VideoResolution,2160) | String.IsEqual(Container(4800).ListItem.VideoResolution,1080)]">bluray.png</value>
+		<value condition="$EXP[Signde_CustomISO] + [String.IsEqual(Container(4800).ListItem.VideoResolution,480) | String.IsEqual(Container(4800).ListItem.VideoResolution,576)]">dvd.png</value>
 		<value>$INFO[ListItem.VideoCodec,,.png]</value>
 	</variable>
 	<variable name="AudioCodecFlagVar">
